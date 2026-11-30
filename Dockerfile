@@ -48,8 +48,20 @@ RUN apt-get update && apt-get install -y \
 COPY requirements-dev.lock ./
 RUN pip install --no-cache-dir --require-hashes -r requirements-dev.lock
 
+# The dev container bind-mounts the source tree onto /app, which is also its
+# working directory. Without its own HOME, every tool run inside it (pip,
+# pip-audit, pyright, uv, Fontconfig) writes its caches into the source tree
+# (.cache/, .local/), and .local/lib/pythonX.Y/site-packages is then imported
+# as the user site, ahead of the lock-pinned packages installed above. /tmp
+# lives in the container's own writable layer and disappears with it.
+ENV HOME=/tmp
+
+# --reload-dir app: watch only the application package, not the whole mounted
+# tree (.git, caches, tests, coverage output), which is orders of magnitude
+# larger and never needs a reload. main.py sits outside it and changes rarely;
+# restart the container after editing it.
 # --forwarded-allow-ips '*': see the note at the end of the prod stage.
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--no-server-header", "--forwarded-allow-ips", "*"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "app", "--no-server-header", "--forwarded-allow-ips", "*"]
 
 
 FROM base AS prod
