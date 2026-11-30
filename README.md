@@ -38,7 +38,7 @@ Quadlet definitions, ports, hardening and the exact pod layout are in `vb-deploy
 
 The code is baked into **one container image**, built from the `prod` target of the `Dockerfile` by the CI and published as `ghcr.io/k-o-st-v-vindobona-ii/vb-api:latest` and `...:<full commit sha>` (the image also carries the commit as the label `org.opencontainers.image.revision`). That single image is started twice: as `vb-api` (default command: gunicorn) and as `vb-api-worker` (the Quadlet replaces the command with `arq app.worker.WorkerSettings`). The entrypoint `docker-entrypoint.sh` runs `alembic upgrade head` before starting, unless `SKIP_MIGRATIONS=true`; if the database is at a revision the image does not know (a rollback), it logs a warning and starts without migrating.
 
-The `dev` target of the same `Dockerfile` (`localhost/vb-api:dev`) is what the local development stage runs: the source folder is mounted into the container and `uvicorn --reload` restarts on every change.
+The `dev` target of the same `Dockerfile` (`localhost/vb-api:dev`) is what the local development stage runs: the source folder is mounted into the container and `uvicorn --reload` restarts on every change in `app/` (after editing `main.py`, restart the container).
 
 Layout of the code, from the outside in; each layer calls only the next:
 

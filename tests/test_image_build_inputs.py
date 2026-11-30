@@ -1,7 +1,10 @@
 """What goes into the production image: the code is owned by root, so a process
 that runs as the application user cannot rewrite it, and the build context
-never carries secrets, shell history or local tooling."""
+never carries secrets, shell history or local tooling. The development image
+keeps tool state out of the mounted source tree and reloads only on changes to
+the application package."""
 
+import json
 import re
 from pathlib import Path
 
@@ -46,6 +49,31 @@ class TestProductionStage:
 
         assert re.search(r"^ENV MALLOC_ARENA_MAX=2$", base_stage, flags=re.MULTILINE)
         assert re.search(r"^FROM base AS prod$", DOCKERFILE, flags=re.MULTILINE)
+
+
+def _dev_stage() -> str:
+    return DOCKERFILE.split("AS dev", 1)[1].split("\nFROM ", 1)[0]
+
+
+def _dev_command() -> list[str]:
+    match = re.search(r"^CMD (\[.*\])$", _dev_stage(), flags=re.MULTILINE)
+    assert match is not None
+    return json.loads(match.group(1))
+
+
+class TestDevelopmentStage:
+    def test_home_is_moved_out_of_the_mounted_source_tree(self):
+        assert re.search(r"^ENV HOME=/tmp$", _dev_stage(), flags=re.MULTILINE)
+
+    def test_the_reload_watches_only_the_application_package(self):
+        command = _dev_command()
+
+        assert "--reload" in command
+        assert command.count("--reload-dir") == 1
+        assert command[command.index("--reload-dir") + 1] == "app"
+
+    def test_the_production_command_does_not_reload(self):
+        assert "--reload" not in _prod_stage()
 
 
 class TestBuildContext:
