@@ -95,9 +95,13 @@ PERMISSION_RULES: list[PermissionRule] = [
     ),
     PermissionRule(
         permission="standesdbExport",
-        description=("Rollengruppe CHC/PhilCHC oder Rolle 'Standesführer'"),
+        description=(
+            "Rollengruppe CHC/PhilCHC oder Rolle 'Standesführer'"
+            " oder 'Band-Chefredakteur'"
+        ),
         condition=lambda rids, rgrps, _org, _email: (
-            bool({"chc", "philchc"}.intersection(rgrps)) or "standesfuehrer" in rids
+            bool({"chc", "philchc"}.intersection(rgrps))
+            or bool({"standesfuehrer", "bandchefred"}.intersection(rids))
         ),
     ),
     PermissionRule(

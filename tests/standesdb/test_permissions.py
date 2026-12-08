@@ -34,6 +34,12 @@ def _seed(db):
             Role(id="phil-xxxx", group="philchc", label="Phil-x", sort_order=5),
             Role(id="fuchsmajor", group="chc", label="Fuchsmajor", sort_order=6),
             Role(id="archivar2", group="funktion", label="Archivar 2", sort_order=7),
+            Role(
+                id="bandchefred",
+                group="funktion",
+                label="Band-Chefredakteur",
+                sort_order=8,
+            ),
         ]
     )
     db.commit()
@@ -78,6 +84,8 @@ EXPECTED_PERMISSIONS = [
     ("internetreferent", "vbn", []),
     ("archivar2", "vbw", ["archiveAdmin"]),
     ("archivar2", "vbn", []),
+    ("bandchefred", "vbw", ["standesdbExport"]),
+    ("bandchefred", "vbn", ["standesdbExport"]),
     ("senior", "vbw", ["keylist", "standesdbExport"]),
     ("senior", "vbn", ["keylist", "standesdbExport"]),
     ("phil-senior", "vbw", ["keylist", "p4xView", "standesdbExport"]),
