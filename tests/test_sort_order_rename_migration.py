@@ -155,9 +155,14 @@ class TestSchema:
 
         assert "sort_order" in model_table.columns
         assert "order" not in model_table.columns
-        assert checks == {
-            f"{table}_sort_order_check": "sort_order IS NULL OR sort_order >= 0"
-        }
+        # Later revisions add checks of their own (badges_semesters_*), so
+        # only the renamed one is pinned, and no check may still use "order".
+        assert (
+            checks[f"{table}_sort_order_check"]
+            == "sort_order IS NULL OR sort_order >= 0"
+        )
+        assert f"{table}_order_check" not in checks
+        assert not any('"order"' in sqltext for sqltext in checks.values())
 
 
 class TestData:

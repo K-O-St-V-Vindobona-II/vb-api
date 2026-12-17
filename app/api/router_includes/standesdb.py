@@ -17,6 +17,7 @@ from fastapi.responses import Response
 from sqlalchemy.orm import Session
 
 from app.api.auth_guards import (
+    RequireJubileeBands,
     RequireKeylist,
     RequireStandesdbContactAdmin,
     RequireStandesdbExport,
@@ -37,6 +38,7 @@ from app.schemas.standesdb import (
     ExportRequest,
     ImageListResponse,
     ImageUpdateRequest,
+    JubileeBandsResponse,
     KeysListResponse,
     MemberAuthActivityResponse,
     MemberChangeRequestDecisionRequest,
@@ -58,6 +60,7 @@ from app.schemas.standesdb import (
 from app.services import (
     export_service,
     image_service,
+    jubilee_band_service,
     standesdb_entry_service,
     standesdb_service,
 )
@@ -240,6 +243,24 @@ def download_keys_list(
             "Content-Disposition": (f"attachment; filename=schluessel_{today}.txt")
         },
     )
+
+
+# --- Jubilee Bands ---
+
+
+@standesdb_router.get("/jubilee-bands")
+def get_jubilee_bands(
+    db: Annotated[Session, Depends(get_db)],
+    current_user: RequireJubileeBands,
+) -> JubileeBandsResponse:
+    """Planning list of jubilee bands for the caller's organisation: bands due
+    from the running semester to one year ahead and bands overdue without
+    being recorded. A computed report bounded by the organisation's living
+    members, hence not paginated. Requires jubileeBands."""
+    report = jubilee_band_service.get_jubilee_band_report(
+        db, current_user.org_id, local_today()
+    )
+    return JubileeBandsResponse.model_validate(report, from_attributes=True)
 
 
 # --- Roles List ---

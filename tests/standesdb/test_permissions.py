@@ -69,12 +69,24 @@ EXPECTED_PERMISSIONS = [
     (
         "standesfuehrer",
         "vbw",
-        ["keylist", "standesdbContactAdmin", "standesdbExport", "standesdbVbwAdmin"],
+        [
+            "jubileeBands",
+            "keylist",
+            "standesdbContactAdmin",
+            "standesdbExport",
+            "standesdbVbwAdmin",
+        ],
     ),
     (
         "standesfuehrer",
         "vbn",
-        ["keylist", "standesdbContactAdmin", "standesdbExport", "standesdbVbnAdmin"],
+        [
+            "jubileeBands",
+            "keylist",
+            "standesdbContactAdmin",
+            "standesdbExport",
+            "standesdbVbnAdmin",
+        ],
     ),
     (
         "internetreferent",
@@ -86,12 +98,20 @@ EXPECTED_PERMISSIONS = [
     ("archivar2", "vbn", []),
     ("bandchefred", "vbw", ["standesdbExport"]),
     ("bandchefred", "vbn", ["standesdbExport"]),
-    ("senior", "vbw", ["keylist", "standesdbExport"]),
-    ("senior", "vbn", ["keylist", "standesdbExport"]),
-    ("phil-senior", "vbw", ["keylist", "p4xView", "standesdbExport"]),
-    ("phil-senior", "vbn", ["keylist", "standesdbExport"]),
-    ("phil-xxxx", "vbw", ["keylist", "p4xAdmin", "p4xView", "standesdbExport"]),
-    ("phil-xxxx", "vbn", ["keylist", "standesdbExport"]),
+    ("senior", "vbw", ["jubileeBands", "keylist", "standesdbExport"]),
+    ("senior", "vbn", ["jubileeBands", "keylist", "standesdbExport"]),
+    (
+        "phil-senior",
+        "vbw",
+        ["jubileeBands", "keylist", "p4xView", "standesdbExport"],
+    ),
+    ("phil-senior", "vbn", ["jubileeBands", "keylist", "standesdbExport"]),
+    (
+        "phil-xxxx",
+        "vbw",
+        ["jubileeBands", "keylist", "p4xAdmin", "p4xView", "standesdbExport"],
+    ),
+    ("phil-xxxx", "vbn", ["jubileeBands", "keylist", "standesdbExport"]),
 ]
 
 

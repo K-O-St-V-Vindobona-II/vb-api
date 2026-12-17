@@ -109,7 +109,7 @@ class TestPlainFields:
 
 
 def _badge(db, name: str) -> uuid.UUID:
-    badge = Badge(name=name, group="jubelband", sort_order=1)
+    badge = Badge(name=name, group="ehrenzeichen", sort_order=1)
     db.add(badge)
     db.commit()
     return badge.id

@@ -46,7 +46,7 @@ def test_state_model(db_session):
 
 def test_badge_model(db_session):
     """Badge reference data can be read."""
-    badge = Badge(name="Fuxenband", group="jubelband", sort_order=1)
+    badge = Badge(name="Fuxenband", group="jubelband", semesters=50, sort_order=1)
     db_session.add(badge)
     db_session.commit()
 
@@ -240,7 +240,7 @@ def test_member_role_relationship(db_session):
 
 def test_member_badge_relationship(db_session):
     """Member badges with presentation date."""
-    badge = Badge(name="Testband", group="jubelband")
+    badge = Badge(name="Testband", group="jubelband", semesters=50)
     db_session.add(badge)
 
     member = Member(
