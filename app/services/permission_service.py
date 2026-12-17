@@ -112,6 +112,13 @@ PERMISSION_RULES: list[PermissionRule] = [
         ),
     ),
     PermissionRule(
+        permission="jubileeBands",
+        description="Rollengruppe CHC oder PhilCHC",
+        condition=lambda _rids, rgrps, _org, _email: bool(
+            {"chc", "philchc"}.intersection(rgrps)
+        ),
+    ),
+    PermissionRule(
         permission="p4xView",
         description=("Rollengruppe PhilCHC + Organisation VBW"),
         condition=lambda _rids, rgrps, org, _email: "philchc" in rgrps and org == "vbw",

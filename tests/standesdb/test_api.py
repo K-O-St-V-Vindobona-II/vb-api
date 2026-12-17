@@ -41,6 +41,7 @@ def _setup_reference_data(db):
             Badge(
                 name="Fuxenband",
                 group="jubelband",
+                semesters=50,
                 sort_order=1,
             ),
             Key(name="Haustorschlüssel"),
@@ -691,7 +692,7 @@ def test_reference_data_lists_each_set_by_its_sort_position(client, db_session):
     db_session.add_all(
         [
             Org(id="vbz", label="VBZ", sort_order=0),
-            Badge(name="Ehrenband", group="jubelband", sort_order=0),
+            Badge(name="Ehrenband", group="jubelband", semesters=75, sort_order=0),
         ]
     )
     db_session.commit()

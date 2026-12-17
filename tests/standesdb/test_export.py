@@ -34,7 +34,7 @@ def _seed(db):
                 label="Standesführer",
                 sort_order=1,
             ),
-            Badge(name="Fuxenband", group="jubelband", sort_order=1),
+            Badge(name="Fuxenband", group="jubelband", semesters=50, sort_order=1),
             Badge(name="Ehrenzeichen Gold", group="ehrenzeichen", sort_order=2),
         ]
     )

@@ -39,3 +39,4 @@ RequireStandesdbExport = Annotated[
     Member, Depends(require_permission("standesdbExport"))
 ]
 RequireKeylist = Annotated[Member, Depends(require_permission("keylist"))]
+RequireJubileeBands = Annotated[Member, Depends(require_permission("jubileeBands"))]

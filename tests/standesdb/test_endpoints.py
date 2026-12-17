@@ -25,7 +25,7 @@ def _seed(db):
             State(id="bu", label="Bursch", sort_order=2),
             Role(id="standesfuehrer", group="chc", label="Standesführer", sort_order=1),
             Role(id="senior", group="chc", label="Senior", sort_order=2),
-            Badge(name="Fuxenband", group="jubelband", sort_order=1),
+            Badge(name="Fuxenband", group="jubelband", semesters=50, sort_order=1),
             Key(name="Haustorschlüssel"),
         ]
     )

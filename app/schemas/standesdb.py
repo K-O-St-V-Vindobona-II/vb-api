@@ -206,6 +206,44 @@ class KeysListResponse(BaseModel):
     members: list[KeysListMember]
 
 
+# --- Jubilee Bands ---
+
+
+class JubileeBandMember(BaseModel):
+    id: uuid.UUID
+    cn: str
+    state_label: str | None
+
+
+class UpcomingJubileeBandResponse(BaseModel):
+    member: JubileeBandMember
+    band: str
+    semesters: int
+    semester_label: str = Field(
+        description='Jubilee semester, e.g. "SS 2027"; a span such as '
+        '"WS 2000/01 bis WS 2001/02" when the basis date is known only to the year.'
+    )
+    basis_kind: Literal["aufnahme", "burschung"]
+    basis_label: str
+    imprecise: bool
+
+
+class OverdueJubileeBandsResponse(BaseModel):
+    member: JubileeBandMember
+    semesters: list[int] = Field(
+        description="Missing bands above the highest band received, ascending."
+    )
+    basis_kind: Literal["aufnahme", "burschung"]
+    basis_label: str
+    imprecise: bool
+
+
+class JubileeBandsResponse(BaseModel):
+    upcoming: list[UpcomingJubileeBandResponse]
+    overdue: list[OverdueJubileeBandsResponse]
+    undated_count: int
+
+
 # --- Tree ---
 
 
