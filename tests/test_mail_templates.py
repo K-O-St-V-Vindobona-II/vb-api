@@ -1,6 +1,8 @@
 """Mail templates: greeting, payment details and capped lists."""
 
+import re
 from datetime import date
+from html.entities import name2codepoint
 from pathlib import Path
 from unittest.mock import patch
 
@@ -67,6 +69,24 @@ class TestEveryTemplateHead:
     def test_all_templates_are_checked(self):
         assert "chronicles.html" in _TEMPLATES
         assert len(_TEMPLATES) >= 12
+
+
+class TestEveryTemplateCharacterReferences:
+    """Mail programs such as Gmail only resolve the HTML 4 named character
+    references; newer ones like ``&check;`` reach the reader as raw text.
+    Other symbols belong into the template as plain UTF-8 characters."""
+
+    @pytest.mark.parametrize("name", _TEMPLATES)
+    def test_only_html4_named_references(self, name):
+        source = (
+            Path(__file__).parent.parent / "app/templates/email" / name
+        ).read_text()
+
+        unknown = set(re.findall(r"&([A-Za-z][A-Za-z0-9]*);", source)) - set(
+            name2codepoint
+        )
+
+        assert not unknown
 
 
 class TestBirthdayJobMail:

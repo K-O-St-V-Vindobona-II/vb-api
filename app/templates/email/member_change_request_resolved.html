@@ -9,7 +9,7 @@
 
   {% if approved %}
   <div style="margin-top: 1.5em;">
-    <strong style="color: #2e7d32;">&check; Übernommen</strong>
+    <strong style="color: #2e7d32;">✓ Übernommen</strong>
     {% for key, values in approved.items() %}
       {% if not key.endswith('_accuracy') %}
       <div style="margin-top: 1em;">
@@ -24,7 +24,7 @@
 
   {% if rejected %}
   <div style="margin-top: 1.5em;">
-    <strong style="color: #c62828;">&cross; Nicht übernommen</strong>
+    <strong style="color: #c62828;">✗ Nicht übernommen</strong>
     {% for key, values in rejected.items() %}
       {% if not key.endswith('_accuracy') %}
       <div style="margin-top: 1em;">

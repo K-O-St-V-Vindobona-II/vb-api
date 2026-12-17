@@ -700,6 +700,23 @@ class TestEarlyReturnsOfTheChangeRequestMails:
         mock_send.assert_not_called()
 
 
+class TestResolvedMailSectionHeadings:
+    @patch("app.core.mailer.send_to_recipients")
+    def test_the_headings_carry_the_symbols_as_characters(self, mock_send):
+        send_member_change_request_resolved_email(
+            "m@test.at",
+            {
+                "taetigkeit": {"old": "a", "new": "b"},
+                "arbeitgeber": {"old": "c", "new": "d"},
+            },
+            {"taetigkeit": "approved", "arbeitgeber": "rejected"},
+        )
+
+        html = mock_send.call_args.kwargs["html_content"]
+        assert "✓ Übernommen" in html
+        assert "✗ Nicht übernommen" in html
+
+
 class TestDateValuesInDiffs:
     def test_a_date_and_an_iso_string_are_dates(self):
         assert _as_date(date(2001, 5, 4)) == date(2001, 5, 4)
